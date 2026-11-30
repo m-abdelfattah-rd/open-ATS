@@ -1,0 +1,1 @@
+Junior Machine Learning Engineer. Required: Python, machine learning fundamentals, scikit-learn, model evaluation (precision, recall, F1), feature engineering, SQL, Git, Docker basics. Nice to have: PyTorch or TensorFlow, NLP, MLflow, CI/CD.

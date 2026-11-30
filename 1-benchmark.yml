@@ -1,0 +1,32 @@
+name: benchmark
+on:
+  push:
+    branches: [master]
+permissions:
+  contents: write
+  deployments: write
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install
+        run: |
+          pip install uv
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e . pytest pytest-benchmark
+      - name: run benchmarks
+        run: .venv/bin/python -m pytest tests/test_bench_score.py -q --benchmark-only --benchmark-json=bench.json
+      - uses: benchmark-action/github-action-benchmark@v1
+        with:
+          tool: pytest
+          output-file-path: bench.json
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          benchmark-data-dir-path: dev/bench
+          auto-push: true
+          alert-threshold: "150%"
+          comment-on-alert: true
+          fail-on-alert: false
